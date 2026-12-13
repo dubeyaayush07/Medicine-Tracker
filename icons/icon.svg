@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Outer soft ring -->
+  <circle cx="256" cy="256" r="168" fill="#FAF8F5"/>
+  <!-- Stylized tilted capsule / pill -->
+  <g transform="translate(256 256) rotate(-35)">
+    <rect x="-108" y="-44" width="216" height="88" rx="44" fill="#FEF3C7" stroke="#15803D" stroke-width="10"/>
+    <path d="M 0 -44 H 64 A 44 44 0 0 1 64 44 H 0 Z" fill="#F59E0B"/>
+    <line x1="0" y1="-44" x2="0" y2="44" stroke="#15803D" stroke-width="8"/>
+  </g>
+  <!-- Bold Check Badge -->
+  <circle cx="352" cy="352" r="76" fill="#15803D" stroke="#FAF8F5" stroke-width="14"/>
+  <polyline points="316,354 342,380 390,326" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="सुबह, दोपहर और रात की दवा याद रखने का आसान हिंदी ऐप।">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="मेरी दवा">
+  <title>मेरी दवा</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1 id="greeting-text" class="greeting">शुभ प्रभात</h1>
+          <p id="date-text" class="today-date">रविवार, 13 दिसंबर</p>
+        </div>
+        <div id="progress-pill" class="progress-pill" aria-live="polite">
+          <span id="progress-text">0 / 3</span>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner" aria-live="polite">
+        <span id="status-banner-text">आज 3 में से 0 दवा ली गई है</span>
+        <div id="status-dots" class="status-dots" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main id="slots-container" class="slots-container" aria-label="दवा के समय">
+      <!-- Morning, Afternoon, Night cards rendered by js/app.js -->
+    </main>
+
+    <footer class="app-footer">
+      <button id="caregiver-btn" type="button" class="caregiver-trigger" aria-label="परिवार और 7 दिन का रिकॉर्ड खोलने के लिए 1.5 सेकंड दबाकर रखें">
+        <span class="caregiver-hold-fill" id="caregiver-hold-fill"></span>
+        <svg class="caregiver-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>परिवार व रिकॉर्ड (दबाकर रखें)</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- 5-Second Undo Toast -->
+  <div id="undo-toast" class="undo-toast hidden" role="status" aria-live="polite">
+    <span id="undo-toast-text" class="undo-toast-text"></span>
+    <button id="undo-toast-btn" type="button" class="undo-toast-btn">वापस करें</button>
+  </div>
+
+  <!-- Info Toast -->
+  <div id="info-toast" class="info-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Accidental Tap Confirmation Sheet -->
+  <div id="confirm-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h2 id="confirm-title" class="sheet-title">क्या गलती से दब गया?</h2>
+      <p id="confirm-subtitle" class="sheet-subtitle"></p>
+      <div class="sheet-actions">
+        <button id="confirm-unmark-btn" type="button" class="btn-danger-lg">हाँ, वापस बदलें</button>
+        <button id="confirm-keep-btn" type="button" class="btn-neutral-lg">नहीं, दवा ली हुई रहने दें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Caregiver Drawer (7-Day History & Backup) -->
+  <div id="caregiver-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawer-title" class="drawer-title">परिवार और 7 दिन का रिकॉर्ड</h2>
+        <p class="drawer-sub">पिछले 7 दिन की दवा की जानकारी और बैकअप</p>
+      </div>
+      <button id="close-drawer-btn" type="button" class="drawer-close-btn">बंद करें ✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <section class="drawer-card">
+        <div class="drawer-card-head">
+          <h3>पिछले 7 दिन</h3>
+          <span id="weekly-score" class="score-badge">0 / 21</span>
+        </div>
+        <div id="history-grid" class="history-grid"></div>
+      </section>
+
+      <section class="drawer-card">
+        <h3>डेटा बैकअप</h3>
+        <p class="drawer-note">सारा डेटा केवल इसी फ़ोन में सुरक्षित रहता है।</p>
+        <div class="drawer-btn-row">
+          <button id="export-btn" type="button" class="btn-secondary">बैकअप डाउनलोड (JSON)</button>
+          <button id="import-btn" type="button" class="btn-secondary">बैकअप वापस लाएँ</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </section>
+
+      <section class="drawer-card">
+        <h3>फ़ोन सेटअप सुझाव</h3>
+        <ul class="setup-tips">
+          <li>Chrome मेनू से <strong>"Add to Home screen"</strong> करके इसे होम स्क्रीन पर सबसे आगे रखें।</li>
+          <li>समय पर याद दिलाने के लिए फ़ोन के <strong>Clock ऐप</strong> में सुबह, दोपहर और रात के 3 रोज़ाना अलार्म लगा दें।</li>
+          <li>रात की दवा 12 बजे के बाद भी लेने पर <strong>सुबह 4 बजे तक</strong> उसी दिन के रात वाले हिस्से में ही दर्ज होती है।</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
