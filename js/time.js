@@ -110,7 +110,8 @@ export function getGreeting(now = new Date()) {
 export function getActiveSlotId(now = new Date()) {
   const h = now.getHours();
   if (h >= DAY_ROLLOVER_HOUR && h < 12) return 'morning';
-  if (h >= 12 && h < 17) return 'afternoon';
+  if (h >= 12 && h < 16) return 'afternoon';
+  if (h >= 16 && h < 20) return 'evening';
   return 'night';
 }
 

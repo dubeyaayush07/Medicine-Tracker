@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="सुबह, दोपहर और रात की दवा याद रखने का आसान हिंदी ऐप।">
+  <meta name="description" content="सुबह, दोपहर, शाम और रात की दवा याद रखने का आसान हिंदी ऐप।">
   <meta name="theme-color" content="#FAF8F5">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,18 +25,18 @@
           <p id="date-text" class="today-date">रविवार, 13 दिसंबर</p>
         </div>
         <div id="progress-pill" class="progress-pill" aria-live="polite">
-          <span id="progress-text">0 / 3</span>
+          <span id="progress-text">0 / 4</span>
         </div>
       </div>
 
       <div id="status-banner" class="status-banner" aria-live="polite">
-        <span id="status-banner-text">आज 3 में से 0 दवा ली गई है</span>
+        <span id="status-banner-text">आज 4 में से 0 दवा ली गई है</span>
         <div id="status-dots" class="status-dots" aria-hidden="true"></div>
       </div>
     </header>
 
     <main id="slots-container" class="slots-container" aria-label="दवा के समय">
-      <!-- Morning, Afternoon, Night cards rendered by js/app.js -->
+      <!-- Morning, Afternoon, Evening, Night cards rendered by js/app.js -->
     </main>
 
     <footer class="app-footer">
@@ -51,13 +51,7 @@
     </footer>
   </div>
 
-  <!-- 5-Second Undo Toast -->
-  <div id="undo-toast" class="undo-toast hidden" role="status" aria-live="polite">
-    <span id="undo-toast-text" class="undo-toast-text"></span>
-    <button id="undo-toast-btn" type="button" class="undo-toast-btn">वापस करें</button>
-  </div>
-
-  <!-- Info Toast -->
+  <!-- Info Toast (Caregiver actions & hold hint) -->
   <div id="info-toast" class="info-toast hidden" role="status" aria-live="polite"></div>
 
   <!-- Accidental Tap Confirmation Sheet -->
@@ -87,7 +81,7 @@
       <section class="drawer-card">
         <div class="drawer-card-head">
           <h3>पिछले 7 दिन</h3>
-          <span id="weekly-score" class="score-badge">0 / 21</span>
+          <span id="weekly-score" class="score-badge">0 / 28</span>
         </div>
         <div id="history-grid" class="history-grid"></div>
       </section>
@@ -106,7 +100,7 @@
         <h3>फ़ोन सेटअप सुझाव</h3>
         <ul class="setup-tips">
           <li>Chrome मेनू से <strong>"Add to Home screen"</strong> करके इसे होम स्क्रीन पर सबसे आगे रखें।</li>
-          <li>समय पर याद दिलाने के लिए फ़ोन के <strong>Clock ऐप</strong> में सुबह, दोपहर और रात के 3 रोज़ाना अलार्म लगा दें।</li>
+          <li>समय पर याद दिलाने के लिए फ़ोन के <strong>Clock ऐप</strong> में सुबह, दोपहर, शाम और रात के 4 रोज़ाना अलार्म लगा दें।</li>
           <li>रात की दवा 12 बजे के बाद भी लेने पर <strong>सुबह 4 बजे तक</strong> उसी दिन के रात वाले हिस्से में ही दर्ज होती है।</li>
         </ul>
       </section>

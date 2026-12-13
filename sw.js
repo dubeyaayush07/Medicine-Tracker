@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meri-dava-v1';
+const CACHE_NAME = 'meri-dava-v2';
 const ASSETS = [
   './',
   './index.html',

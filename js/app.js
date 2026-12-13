@@ -21,6 +21,11 @@ const SLOTS = [
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
   },
   {
+    id: 'evening',
+    title: 'शाम की दवा',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>`,
+  },
+  {
     id: 'night',
     title: 'रात की दवा',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
@@ -33,9 +38,7 @@ const state = {
   dayKey: null,
   activeSlotId: null,
   record: null,
-  pendingUndo: null,
   pendingConfirmSlot: null,
-  undoTimer: null,
   infoTimer: null,
 };
 
@@ -55,23 +58,6 @@ function showInfoToast(message) {
   state.infoTimer = setTimeout(() => {
     el.classList.add('hidden');
   }, 3000);
-}
-
-function showUndoToast(dayKey, slotId, slotTitle) {
-  state.pendingUndo = { dayKey, slotId };
-  $('undo-toast-text').textContent = `${slotTitle} दर्ज हो गई ✓`;
-  $('undo-toast').classList.remove('hidden');
-  clearTimeout(state.undoTimer);
-  state.undoTimer = setTimeout(() => {
-    $('undo-toast').classList.add('hidden');
-    state.pendingUndo = null;
-  }, 5000);
-}
-
-function hideUndoToast() {
-  clearTimeout(state.undoTimer);
-  state.pendingUndo = null;
-  $('undo-toast').classList.add('hidden');
 }
 
 function renderHeader(now) {
@@ -187,7 +173,6 @@ async function handleMarkSlot(slotId) {
   vibrateGentle();
   renderHeader(now);
   renderSlots();
-  showUndoToast(dayKey, slotId, slot.title);
 }
 
 function openConfirmSheet(slotId) {
@@ -241,6 +226,7 @@ async function renderHistoryDrawer() {
       <span>दिन</span>
       <span class="history-cell">सुबह</span>
       <span class="history-cell">दोपहर</span>
+      <span class="history-cell">शाम</span>
       <span class="history-cell">रात</span>
     </div>
     ${rowsHtml}
@@ -303,26 +289,13 @@ function bindCaregiverHoldButton() {
 }
 
 function bindEvents() {
-  $('undo-toast-btn').addEventListener('click', async () => {
-    const pending = state.pendingUndo;
-    if (!pending) return;
-    hideUndoToast();
-    const updated = await setSlotStatus(pending.dayKey, pending.slotId, null);
-    if (pending.dayKey === getTodayKey()) {
-      state.record = updated;
-    }
-    await refresh(true);
-  });
-
   $('confirm-unmark-btn').addEventListener('click', async () => {
     const slotId = state.pendingConfirmSlot;
     closeConfirmSheet();
     if (!slotId) return;
     const dayKey = getTodayKey();
     state.record = await setSlotStatus(dayKey, slotId, null);
-    hideUndoToast();
     await refresh(true);
-    showInfoToast('दवा को "बाकी है" में बदल दिया गया');
   });
 
   $('confirm-keep-btn').addEventListener('click', closeConfirmSheet);

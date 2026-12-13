@@ -2,7 +2,7 @@ const DB_NAME = 'medicine-tracker-db';
 const DB_VERSION = 1;
 const STORE_DAYS = 'days';
 
-const VALID_SLOTS = new Set(['morning', 'afternoon', 'night']);
+const VALID_SLOTS = new Set(['morning', 'afternoon', 'evening', 'night']);
 let _db = null;
 
 export async function openDB() {
@@ -41,15 +41,14 @@ async function runTx(mode, fn) {
 
 export async function getDayRecord(dateKey) {
   const record = await runTx('readonly', (store) => store.get(dateKey));
-  return (
-    record || {
-      date: dateKey,
-      morning: null,
-      afternoon: null,
-      night: null,
-      updatedAt: null,
-    }
-  );
+  return {
+    date: dateKey,
+    morning: record?.morning || null,
+    afternoon: record?.afternoon || null,
+    evening: record?.evening || null,
+    night: record?.night || null,
+    updatedAt: record?.updatedAt || null,
+  };
 }
 
 export async function setSlotStatus(dateKey, slotId, takenAtIso) {
@@ -100,6 +99,7 @@ export async function importAllData(payload) {
       date: item.date,
       morning: sanitizeSlot(item.morning),
       afternoon: sanitizeSlot(item.afternoon),
+      evening: sanitizeSlot(item.evening),
       night: sanitizeSlot(item.night),
       updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString(),
     }));
